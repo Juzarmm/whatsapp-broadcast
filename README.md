@@ -5,3 +5,17 @@ WhatsApp broadcasts. It checks the phone numbers, fills a message template for
 each person, spreads the messages over time, and writes an official
 `wa.me` link for each one. A small SQLite queue shows what is sent and what is
 still waiting.
+
+**It does not automate WhatsApp.** It builds the list and the links. You open
+each link and press send in your own WhatsApp. This uses WhatsApp's official
+click-to-chat feature, so the account is not at risk from unofficial tools.
+
+## Install
+
+```bash
+git clone https://github.com/Juzarmm/whatsapp-broadcast
+cd whatsapp-broadcast
+python -m pip install -e .
+```
+
+It uses only the Python standard library (Python 3.10 or newer).
