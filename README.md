@@ -19,3 +19,30 @@ python -m pip install -e .
 ```
 
 It uses only the Python standard library (Python 3.10 or newer).
+
+## Use it
+
+Contacts go in a CSV with three columns: `phone,name,group`.
+
+```csv
+phone,name,group
+0501234567,Ali Khan,News
++971509999999,Sara Ali,News
+0555555555,Omar,Night shift
+```
+
+Plan a broadcast:
+
+```bash
+wb plan \
+  --contacts sample/contacts.csv \
+  --template "Hello {first_name}, this is the {group} update for this week." \
+  --start "2026-01-05 09:00" \
+  --gap 45 \
+  --cap 200
+```
+
+This writes two things:
+
+- `links.csv`: one row for each message, with time, name, group, phone and link.
+- `queue.db`: the same list, with a `sent_at` field that starts empty.
