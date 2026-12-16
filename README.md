@@ -19,6 +19,16 @@ python -m pip install -e .
 
 Needs Python 3.10 or newer and no other packages.
 
+## How the timing works
+
+`plan` writes `links.csv` and `queue.db`. `--gap` is the wait in seconds,
+`--cap` is the daily limit (the rest moves to 09:00 next day). `--template`
+knows `{first_name}`, `{name}` and `{group}`. `--campaign` keeps broadcasts
+apart. `--replace` drops unsent rows first. Messages start at `--start`, then
+each one waits `--gap` seconds. When the day cap is reached, the next message
+goes to 09:00 the next morning. A plan that runs past midnight starts a new
+day count.
+
 ## Tests
 
 ```bash
