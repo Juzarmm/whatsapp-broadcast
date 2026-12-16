@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whatsapp-broadcast"
+version = "1.0.0"
+description = "Plan WhatsApp broadcast messages from a CSV and build official chat links."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Juzar Mustafa Sajjad"}]
+
+[project.scripts]
+wb = "whatsapp_broadcast.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["whatsapp_broadcast*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
