@@ -58,3 +58,7 @@ Mark one person as sent after you press send:
 ```bash
 wb mark --db queue.db --phone 971501234567 --group News
 ```
+
+Use `--campaign "week 1"` on `plan` and `mark` when you send again to the same
+group. Each campaign keeps its own rows, so a second broadcast does not clash
+with the first one. Without the flag the campaign is called `default`.
