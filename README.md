@@ -34,12 +34,9 @@ phone,name,group
 Plan a broadcast:
 
 ```bash
-wb plan \
-  --contacts sample/contacts.csv \
-  --template "Hello {first_name}, this is the {group} update for this week." \
-  --start "2026-01-05 09:00" \
-  --gap 45 \
-  --cap 200
+wb plan --contacts sample/contacts.csv \
+  --template "Hello {first_name}, this is the {group} update." \
+  --start "2026-01-05 09:00" --gap 45 --cap 200
 ```
 
 This writes two things:
@@ -47,21 +44,15 @@ This writes two things:
 - `links.csv`: one row for each message, with time, name, group, phone and link.
 - `queue.db`: the same list, with a `sent_at` field that starts empty.
 
-Then check progress:
+Then check progress, and mark one person as sent:
 
 ```bash
 wb summary --db queue.db
-```
-
-Mark one person as sent after you press send:
-
-```bash
 wb mark --db queue.db --phone 971501234567 --group News
 ```
 
 Use `--campaign "week 1"` on `plan` and `mark` when you send again to the same
-group. Each campaign keeps its own rows, so a second broadcast does not clash
-with the first one. Without the flag the campaign is called `default`.
+group. Each campaign keeps its own rows. Without the flag it is `default`.
 
 ## Tests
 
@@ -71,3 +62,9 @@ python -m pytest
 ```
 
 44 tests. Checks run on every push.
+
+## Limits
+
+- It never sends by itself. That is on purpose.
+- It does not create WhatsApp groups. There is no official API for that.
+- Numbers need a country code. A leading `0` uses `--country` (default 971).
