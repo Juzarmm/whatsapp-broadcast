@@ -46,3 +46,15 @@ This writes two things:
 
 - `links.csv`: one row for each message, with time, name, group, phone and link.
 - `queue.db`: the same list, with a `sent_at` field that starts empty.
+
+Then check progress:
+
+```bash
+wb summary --db queue.db
+```
+
+Mark one person as sent after you press send:
+
+```bash
+wb mark --db queue.db --phone 971501234567 --group News
+```
