@@ -2,12 +2,11 @@
 
 A command line tool that plans WhatsApp broadcasts from a contact list. It
 checks phone numbers, fills a template for each person, spreads messages over
-time, and writes an official `wa.me` link for each one. A small SQLite queue
-tracks what is sent.
+time, and writes an official `wa.me` link for each one.
 
 **It does not automate WhatsApp.** It builds the list and the links. You open
-each link and press send in your own WhatsApp. This is WhatsApp's official
-click-to-chat feature, so the account is not at risk.
+each link and press send in your own WhatsApp. This uses WhatsApp's official
+click-to-chat, so the account is safe.
 
 ## Install
 
@@ -17,17 +16,22 @@ cd whatsapp-broadcast
 python -m pip install -e .
 ```
 
-Needs Python 3.10 or newer and no other packages.
+Python 3.10 or newer; no other packages.
 
-## How the timing works
+## Use it
 
-`plan` writes `links.csv` and `queue.db`. `--gap` is the wait in seconds,
-`--cap` is the daily limit (the rest moves to 09:00 next day). `--template`
-knows `{first_name}`, `{name}` and `{group}`. `--campaign` keeps broadcasts
-apart. `--replace` drops unsent rows first. Messages start at `--start`, then
-each one waits `--gap` seconds. When the day cap is reached, the next message
-goes to 09:00 the next morning. A plan that runs past midnight starts a new
-day count.
+CSV: `phone,name,group`. A leading `0` takes `--country` (default 971).
+
+```bash
+wb plan --contacts sample/contacts.csv --start '2026-01-05 09:00' --gap 45 --cap 200 --template 'Hello {first_name}, here is the {group} update.'
+wb summary --db queue.db
+wb mark --db queue.db --phone +971501234567 --group News
+```
+
+`plan` writes `links.csv` and `queue.db`. Options: `--gap` (seconds between
+messages), `--cap` (daily limit; the rest moves to 09:00 next day),
+`--template` (`{first_name}`, `{name}`, `{group}`), `--campaign` (keeps
+broadcasts apart), `--replace` (drops unsent rows first).
 
 ## Tests
 
@@ -41,7 +45,6 @@ and the command line. Checks run on every push.
 
 ## Limits
 
-- It never sends by itself. That is on purpose.
 - It does not create WhatsApp groups. There is no official API for that.
 
 ## Structure
